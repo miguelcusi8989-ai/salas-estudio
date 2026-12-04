@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Salas de estudio · Reserva rápida</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+
+    <!-- Indicador de progreso (visibilidad del estado) -->
+    <!-- PORTADA -->
+    <section id="pantalla0" class="pantalla activa" aria-labelledby="t0">
+      <div class="portada">
+        <p class="marca">Salas de estudio</p>
+        <h1 id="t0">¿Necesitas estudiar?</h1>
+        <p class="ayuda">Elige una opción para empezar.</p>
+        <button class="opcion" id="btnReservar">
+          <strong>Reservar una sala</strong>
+          <small>Elige sala, hora y confirma en 1 minuto</small>
+        </button>
+      </div>
+    </section>
+
+    <nav class="pasos oculto" id="pasos" aria-label="Progreso de la reserva">
+      <span class="paso activo" data-paso="1">Elegir sala</span>
+      <span class="paso" data-paso="2">Tus datos</span>
+      <span class="paso" data-paso="3">Listo</span>
+    </nav>
+
+    <!-- PANTALLA 1: lista de salas -->
+    <section id="pantalla1" class="pantalla" aria-labelledby="t1">
+      <h1 id="t1">¿Dónde quieres estudiar hoy?</h1>
+      <p class="ayuda">Toca una sala disponible para reservarla.</p>
+      <ul class="salas" id="listaSalas"></ul>
+    </section>
+
+    <!-- PANTALLA 2: formulario -->
+    <section id="pantalla2" class="pantalla" aria-labelledby="t2">
+      <button class="volver" data-ir="1">Cambiar sala</button>
+      <h1 id="t2">Reservar <span id="nombreSala"></span></h1>
+
+      <form id="formulario" novalidate>
+        <label for="nombre">Nombre</label>
+        <input id="nombre" type="text" autocomplete="given-name" placeholder="Ej: Ana">
+        <p class="error" id="errNombre" role="alert"></p>
+
+        <label for="apellidos">Apellidos</label>
+        <input id="apellidos" type="text" autocomplete="family-name" placeholder="Ej: Pérez Gómez">
+        <p class="error" id="errApellidos" role="alert"></p>
+
+        <label for="hora">Hora de inicio</label>
+        <select id="hora">
+          <option value="">Elige una hora</option>
+          <option>08:00</option><option>10:00</option>
+          <option>12:00</option><option>14:00</option><option>16:00</option>
+        </select>
+        <p class="error" id="errHora" role="alert"></p>
+
+        <label for="personas">Personas (máx. <span id="maxPersonas"></span>)</label>
+        <input id="personas" type="number" min="1" value="1" inputmode="numeric">
+        <p class="error" id="errPersonas" role="alert"></p>
+
+        <button type="submit" class="primario">Confirmar reserva</button>
+      </form>
+    </section>
+
+    <!-- PANTALLA 3: confirmación -->
+    <section id="pantalla3" class="pantalla" aria-labelledby="t3">
+      <div class="check" aria-hidden="true">✓</div>
+      <h1 id="t3">Reserva confirmada</h1>
+      <dl class="resumen" id="resumen"></dl>
+      <p class="ayuda">Llega 10 minutos antes. Si no puedes asistir, cancela para liberar la sala.</p>
+      <button class="primario" id="btnNueva">Hacer otra reserva</button>
+      <button class="secundario" id="btnCancelar">Cancelar esta reserva</button>
+    </section>
+
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
